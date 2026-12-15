@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alexander Huang</title>
+<meta name="claude:search" content="A personal homepage for a student game developer and composer. Visitors see a photo of the site owner, preview three music videos and two browser games in a pop-up player, follow labelled links to YouTube and itch.io, and find Spotify and Instagram links, plus a section on instruments and hobbies like piano, marimba, ultimate frisbee and meditation. It uses bright sky-blue bands with cloud edges, a deep blue music section and a pale pink about section. Also known as a portfolio or personal website.">
+<meta name="description" content="Alexander Huang makes video games and composes music. Computer Science and Game Development at Northeastern University.">
+<meta property="og:title" content="Alexander Huang">
+<meta property="og:description" content="I make video games and compose music.">
+<link rel="icon" type="image/png" href="assets/avatar.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;
+--sky-top:light-dark(#69b9f5,#07122a);--sky-bot:light-dark(#c4e7ff,#1b3a6a);
+--bg:light-dark(#ffffff,#0b1425);--ink:light-dark(#0c2039,#eaf1fb);--soft:light-dark(#3f5672,#a7b8d1);
+--deep:light-dark(#123c70,#050b17);--blush:light-dark(#ffe3ec,#251320);--card:light-dark(#ffffff,#13213a);
+--pink:#ff7aa5;--pink-ink:light-dark(#c2185b,#ff9fc0);}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,system-ui,sans-serif;font-weight:600;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,4vw,46px)}
+a{color:inherit}
+button{font:inherit;color:inherit}
+img{max-width:100%}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:10px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(52px,7vw,104px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+
+/* nav */
+.top{background:var(--sky-top);z-index:10;padding:8px max(5vw,16px)}
+@media(min-width:700px){.top{position:sticky;top:0}}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:4px 16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font:600 22px/1 Fredoka,Nunito,sans-serif;text-decoration:none;min-height:48px}
+.brand img{width:40px;height:40px;flex:none;border-radius:50%}
+.top nav{display:flex;gap:2px;overflow-x:auto;margin-inline:-10px}
+.top nav a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:999px;font-weight:700;text-decoration:none}
+.top nav a:hover{background:color-mix(in srgb,var(--ink) 12%,transparent)}
+
+/* hero */
+.hero{position:relative;background:linear-gradient(var(--sky-top),var(--sky-bot));padding-top:clamp(12px,3vw,36px);padding-bottom:clamp(84px,9vw,124px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(8px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(38px,4.8vw,52px)}
+.lede{font-size:clamp(18px,1.7vw,20px);max-width:32em;margin:18px 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;font:800 17px/1 Nunito,sans-serif;text-decoration:none;background:var(--bg);color:var(--ink);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn.pri{background:var(--pink);color:#2a0716}
+.btn.ink{background:var(--ink);color:var(--bg)}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+button.btn{border:0;cursor:pointer}
+.me{margin:0;justify-self:center;width:min(100%,430px)}
+.me img{display:block;width:100%;height:auto;border-radius:28px;border:8px solid var(--bg);box-shadow:0 30px 60px -28px rgba(12,32,57,.6);transform:rotate(2deg)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:70px;pointer-events:none;
+background:linear-gradient(var(--bg),var(--bg)) 0 100%/100% 14px no-repeat,
+radial-gradient(70px 70px at 50% 100%,var(--bg) calc(100% - 1px),transparent) 0 calc(100% - 10px)/140px 70px repeat-x,
+radial-gradient(46px 46px at 50% 100%,var(--bg) calc(100% - 1px),transparent) 54px calc(100% - 4px)/96px 46px repeat-x}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.me{width:min(100%,360px);margin-top:16px}}
+
+/* section heads */
+.head{display:flex;justify-content:space-between;align-items:end;gap:12px 24px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,48px)}
+.head p{margin:12px 0 0;color:var(--soft);max-width:36em}
+.more{display:inline-flex;align-items:center;min-height:44px;font-weight:800;color:var(--pink-ink);text-decoration:none}
+.more:hover{text-decoration:underline}
+
+/* games */
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:clamp(36px,4vw,56px)}
+.shot{position:relative;display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;border-radius:22px}
+.game img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:22px;background:var(--sky-bot);box-shadow:0 22px 44px -26px rgba(12,32,57,.55)}
+.game h3{font-size:clamp(28px,2.8vw,34px);margin:22px 0 10px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding:0;list-style:none}
+.tags li{font-size:14px;font-weight:800;padding:4px 12px;border-radius:999px;background:color-mix(in srgb,var(--ink) 9%,var(--bg))}
+.game p{margin:0 0 20px;color:var(--soft);max-width:34em}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.pill{position:absolute;right:14px;top:14px;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;background:var(--pink);color:#2a0716;font:800 15px/1 Nunito,sans-serif;box-shadow:0 8px 18px -6px rgba(0,0,0,.45)}
+.pill svg{width:13px;height:13px;flex:none}
+.shot .pill{top:auto;right:auto;bottom:14px;left:14px}
+
+/* music */
+.music{background:var(--deep);color:#f1f5ff}
+.music .head p,.song p{color:#c3d2ea}
+.mlinks{display:flex;flex-wrap:wrap;gap:0 24px}
+.music .more{color:#ffb3cb}
+.songs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:clamp(28px,3vw,40px)}
+.sleeve{position:relative;display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;aspect-ratio:1;border-radius:18px;overflow:hidden;box-shadow:0 24px 44px -22px rgba(0,0,0,.7);transition:transform .2s}
+.sleeve:hover{transform:translateY(-5px) rotate(-1deg)}
+.sleeve img{display:block;width:100%;height:100%;object-fit:cover}
+.song h3{font-size:26px;margin:18px 0 6px}
+.song p{margin:0;font-size:16px}
+.go{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:6px;font-weight:800;color:#ffb3cb;text-decoration:none}
+.go:hover{text-decoration:underline}
+.go svg{width:20px;height:20px;flex:none}
+.music :focus-visible{outline-color:#fff}
+
+/* about */
+.about{background:var(--blush);padding-bottom:calc(clamp(52px,7vw,104px) + 60px)}
+.likes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:clamp(28px,3vw,44px);margin:0;padding:0;list-style:none}
+.ico{width:104px;height:104px;border-radius:50%;background:var(--card);display:grid;place-items:center;margin-bottom:18px}
+.ico svg{width:64px;height:64px}
+.likes h3{font-size:26px;margin-bottom:8px}
+.likes p{margin:0;color:var(--soft)}
+
+/* links + footer */
+.links{position:relative;background:var(--sky-top)}
+.links::before{content:"";position:absolute;left:0;right:0;top:-69px;height:70px;pointer-events:none;
+background:radial-gradient(70px 70px at 50% 100%,var(--sky-top) calc(100% - 1px),transparent) 30px 100%/140px 70px repeat-x,
+radial-gradient(46px 46px at 50% 100%,var(--sky-top) calc(100% - 1px),transparent) 0 100%/96px 46px repeat-x}
+.out{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:32px}
+@media(min-width:700px){.out{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.out a{display:flex;align-items:center;gap:18px;min-height:96px;padding:18px 22px;border-radius:22px;background:var(--bg);text-decoration:none;transition:transform .15s}
+.out a:hover{transform:translateY(-3px)}
+.lg{flex:none;width:56px;height:56px;border-radius:16px;display:grid;place-items:center}
+.lg svg{width:28px;height:28px}
+.out strong{display:block;font:600 24px/1.1 Fredoka,Nunito,sans-serif}
+.out small{display:block;margin-top:4px;color:var(--soft);font-size:15px}
+.foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 24px;margin-top:clamp(40px,6vw,72px);font-size:15px}
+.foot a{display:inline-flex;align-items:center;min-height:44px;font-weight:800;text-decoration:none}
+.foot a:hover{text-decoration:underline}
+
+/* preview pop-up */
+#pv{width:min(980px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:24px;background:#0b1830;color:#f1f5ff;overflow:auto}
+#pv::backdrop{background:rgba(4,10,22,.75)}
+.pv-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 12px 12px 22px}
+.pv-head h3{font-size:24px}
+.x{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:26px;line-height:1;cursor:pointer}
+.x:hover{background:rgba(255,255,255,.2)}
+.pv-frame{position:relative;aspect-ratio:16/9;background:#000}
+.pv-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.pv-msg{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:#c3d2ea}
+.pv-foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin:0;padding:16px 22px 20px}
+.pv-foot span{color:#c3d2ea;font-size:15px}
+#pv :focus-visible{outline-color:#fff}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.sleeve,.out a{transition:none}.btn:hover,.out a:hover,.sleeve:hover{transform:none}}
+</style>
+</head>
+<body id="top">
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Alexander Huang, back to top">
+      <img src="assets/avatar.png" width="40" height="40" alt="">
+      Alexander Huang
+    </a>
+    <nav aria-label="Sections">
+      <a href="#games">Games</a><a href="#music">Music</a><a href="#about">About</a><a href="#links">Links</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero band">
+  <div class="wrap">
+    <div>
+      <h1>Hi, I'm<br>Alexander Huang.</h1>
+      <p class="lede">I make video games and compose music. I'm studying Computer Science and Game Development at Northeastern University.</p>
+      <div class="cta">
+        <a class="btn pri" href="#games"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>Play my games</a>
+        <a class="btn" href="#music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V5l11-2v12.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="6.5" cy="17.5" r="3" fill="currentColor"/><circle cx="17.5" cy="15.5" r="3" fill="currentColor"/></svg>Hear my music</a>
+      </div>
+    </div>
+
+    <figure class="me">
+      <img src="assets/alexander.jpg" width="1000" height="1250" alt="Alexander in green headphones and a beige T-shirt">
+    </figure>
+  </div>
+</section>
+
+<section class="band" id="games" aria-labelledby="games-h">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2 id="games-h">Games I've made</h2>
+        <p>Both are built with Godot and free on itch.io. Try them right here, or play them on itch.io.</p>
+      </div>
+      <a class="more" href="https://ppaimon.itch.io">All my games on itch.io →</a>
+    </div>
+    <div class="games">
+      <article class="game">
+        <button class="shot" type="button" data-pv="itch:17910874" data-t="Paimon Fight!" data-href="https://ppaimon.itch.io/paimon-fight" aria-label="Try Paimon Fight! here">
+          <img src="assets/paimon-fight.png" width="336" height="299" alt="" loading="lazy">
+          <span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>Try it here</span>
+        </button>
+        <h3>Paimon Fight!</h3>
+        <ul class="tags"><li>Fighting</li><li>Cute</li><li>Godot</li><li>Browser</li></ul>
+        <p>A cute fighting game with Paimon front and center.</p>
+        <div class="acts">
+          <button class="btn ink" type="button" data-pv="itch:17910874" data-t="Paimon Fight!" data-href="https://ppaimon.itch.io/paimon-fight"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>Try it here</button>
+          <a class="btn line" href="https://ppaimon.itch.io/paimon-fight">Play on itch.io ↗</a>
+        </div>
+      </article>
+      <article class="game">
+        <button class="shot" type="button" data-pv="itch:20328635" data-t="Robot Maze" data-href="https://ppaimon.itch.io/robotmaze" aria-label="Try Robot Maze here">
+          <img src="assets/robot-maze.jpg" width="1440" height="900" alt="" loading="lazy">
+          <span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>Try it here</span>
+        </button>
+        <h3>Robot Maze</h3>
+        <ul class="tags"><li>Puzzle</li><li>Educational</li><li>Godot</li><li>Browser</li></ul>
+        <p>An educational game about algorithms: program the robot with blocks, escape the maze, and learn the algorithms along the way.</p>
+        <div class="acts">
+          <button class="btn ink" type="button" data-pv="itch:20328635" data-t="Robot Maze" data-href="https://ppaimon.itch.io/robotmaze"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>Try it here</button>
+          <a class="btn line" href="https://ppaimon.itch.io/robotmaze">Play on itch.io ↗</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band music" id="music" aria-labelledby="music-h">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2 id="music-h">Music I write and play</h2>
+        <p>I compose my own songs. Preview them here, or find them on Spotify and YouTube as Cryingpig. YouTube also has my Genshin lyre performances.</p>
+      </div>
+      <div class="mlinks">
+        <a class="more" href="https://open.spotify.com/artist/3bRLZzcj67oobLELJhkPaV">Cryingpig on Spotify →</a>
+        <a class="more" href="https://www.youtube.com/@cryingpig">Cryingpig on YouTube →</a>
+      </div>
+    </div>
+
+    <div class="songs">
+      <article class="song">
+        <button class="sleeve" type="button" data-pv="yt:kFSWgYmRPHg" data-t="Suffocating Light" data-href="https://youtu.be/kFSWgYmRPHg" aria-label="Preview Suffocating Light">
+          <img src="assets/suffocating-light.jpg" width="1000" height="1000" alt="" loading="lazy">
+          <span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>Preview</span>
+        </button>
+        <h3>Suffocating Light</h3>
+        <p>Original song · official lyrics video</p>
+        <a class="go" href="https://youtu.be/kFSWgYmRPHg"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="5" width="21" height="14" rx="4" fill="#ff0033"/><path d="M10 9v6l5.2-3z" fill="#fff"/></svg>Watch on YouTube ↗</a>
+      </article>
+      <article class="song">
+        <button class="sleeve" type="button" data-pv="yt:tgLX5l-XP5Q" data-t="pent up" data-href="https://youtu.be/tgLX5l-XP5Q" aria-label="Preview pent up">
+          <img src="assets/pent-up.jpg" width="1000" height="1000" alt="" loading="lazy">
+          <span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>Preview</span>
+        </button>
+        <h3>pent up</h3>
+        <p>Original song · feat. Graydon &amp; Michael</p>
+        <a class="go" href="https://youtu.be/tgLX5l-XP5Q"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="5" width="21" height="14" rx="4" fill="#ff0033"/><path d="M10 9v6l5.2-3z" fill="#fff"/></svg>Watch on YouTube ↗</a>
+      </article>
+      <article class="song">
+        <button class="sleeve" type="button" data-pv="yt:ny9TuLPC8JY" data-t="Sinner&#39;s Finale" data-href="https://youtu.be/ny9TuLPC8JY" aria-label="Preview Sinner&#39;s Finale">
+          <img src="assets/sinners-finale.jpg" width="1000" height="1000" alt="" loading="lazy">
+          <span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>Preview</span>
+        </button>
+        <h3>Sinner's Finale</h3>
+        <p>Genshin Impact piece, played on the in-game lyre</p>
+        <a class="go" href="https://youtu.be/ny9TuLPC8JY"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="5" width="21" height="14" rx="4" fill="#ff0033"/><path d="M10 9v6l5.2-3z" fill="#fff"/></svg>Watch on YouTube ↗</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band about" id="about" aria-labelledby="about-h">
+  <div class="wrap">
+    <div class="head"><h2 id="about-h">A few more things about me</h2></div>
+    <ul class="likes">
+      <li>
+        <div class="ico"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="3" y="14" width="58" height="38" rx="6" fill="#2a2d38"/><rect x="3" y="14" width="58" height="7" rx="3.5" fill="#ff7aa5"/><rect x="7" y="24" width="50" height="24" rx="2" fill="#fff"/><path d="M14.1 24v24M21.3 24v24M28.4 24v24M35.6 24v24M42.7 24v24M49.9 24v24" stroke="#c9ceda" stroke-width="1.2"/><g fill="#2a2d38"><rect x="12" y="24" width="4.2" height="14" rx="1"/><rect x="19.2" y="24" width="4.2" height="14" rx="1"/><rect x="33.5" y="24" width="4.2" height="14" rx="1"/><rect x="40.6" y="24" width="4.2" height="14" rx="1"/><rect x="47.8" y="24" width="4.2" height="14" rx="1"/></g></svg></div>
+        <h3>Piano</h3>
+        <p>One of the two instruments I play.</p>
+      </li>
+      <li>
+        <div class="ico"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="#b5603a"><rect x="5" y="8" width="7" height="40" rx="2.5"/><rect x="14" y="10" width="7" height="36" rx="2.5"/><rect x="23" y="12" width="7" height="32" rx="2.5"/><rect x="32" y="14" width="7" height="28" rx="2.5"/><rect x="41" y="16" width="7" height="24" rx="2.5"/><rect x="50" y="18" width="7" height="20" rx="2.5"/></g><path d="M4 20H58M4 36H58" stroke="#5a2817" stroke-width="2" opacity=".6"/><path d="M33 62L50 40" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".75"/><circle cx="51.5" cy="38" r="5.5" fill="#ff7aa5"/></svg></div>
+        <h3>Marimba</h3>
+        <p>The other one: a big wooden cousin of the xylophone.</p>
+      </li>
+      <li>
+        <div class="ico"><svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".45"><path d="M3 24h9M1 32h7M5 40h8"/></g><ellipse cx="36" cy="36" rx="24" ry="9" fill="#d9487a"/><ellipse cx="36" cy="32" rx="24" ry="9" fill="#ff7aa5"/><ellipse cx="36" cy="32" rx="14" ry="4.6" fill="none" stroke="#d9487a" stroke-width="1.6"/><ellipse cx="29" cy="29.5" rx="10" ry="2.6" fill="#fff" opacity=".55"/></svg></div>
+        <h3>Ultimate frisbee</h3>
+        <p>My favorite sport.</p>
+      </li>
+      <li>
+        <div class="ico"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 24a24 24 0 0 1 8-13M54 24a24 24 0 0 0-8-13" stroke="#ff7aa5" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="32" cy="15" r="7" fill="#ff7aa5"/><path d="M20 42Q32 18 44 42Z" fill="#69b9f5"/><path d="M23 36Q15 40 21 46M41 36Q49 40 43 46" stroke="#69b9f5" stroke-width="5" stroke-linecap="round" fill="none"/><ellipse cx="32" cy="47" rx="21" ry="6.5" fill="#3a86cf"/></svg></div>
+        <h3>Meditation</h3>
+        <p>I love making time to sit still and breathe.</p>
+      </li>
+      <li>
+        <div class="ico"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="29" width="36" height="6" rx="3" fill="currentColor" opacity=".7"/><rect x="9" y="17" width="9" height="30" rx="3" fill="#ff7aa5"/><rect x="46" y="17" width="9" height="30" rx="3" fill="#ff7aa5"/><rect x="3" y="23" width="7" height="18" rx="2.5" fill="#d9487a"/><rect x="54" y="23" width="7" height="18" rx="2.5" fill="#d9487a"/></svg></div>
+        <h3>The gym</h3>
+        <p>Another thing I love, and a good break from the desk.</p>
+      </li>
+      <li>
+        <div class="ico"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M28 16L48 26L28 36L8 26Z" fill="#66c06a"/><path d="M8 26L28 36V58L8 48Z" fill="#9a6644"/><path d="M28 36L48 26V48L28 58Z" fill="#744a32"/><path d="M8 26L28 36V40L8 30ZM28 36L48 26V30L28 40Z" fill="#459a51"/><path d="M52 3l2.6 6.4L61 12l-6.4 2.6L52 21l-2.6-6.4L43 12l6.4-2.6z" fill="#ffc94d"/></svg></div>
+        <h3>Playing now</h3>
+        <p>Genshin Impact and Minecraft are my favorite games right now.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<footer class="band links" id="links" aria-labelledby="links-h">
+  <div class="wrap">
+    <h2 id="links-h">Find me online</h2>
+    <div class="out">
+      <a href="https://www.youtube.com/@cryingpig">
+        <span class="lg" style="background:#ff0033"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="#fff"/></svg></span>
+        <span><strong>YouTube</strong><small>Cryingpig · original songs and Genshin lyre performances</small></span>
+      </a>
+      <a href="https://open.spotify.com/artist/3bRLZzcj67oobLELJhkPaV">
+        <span class="lg" style="background:#1db954"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.8 8.6c4.6-1.5 9.8-1.1 14 1.3M5.8 12.3c3.8-1.1 7.9-.8 11.4 1.1M6.9 15.8c2.9-.8 6-.5 8.6.9" stroke="#07150c" stroke-width="2.3" fill="none" stroke-linecap="round"/></svg></span>
+        <span><strong>Spotify</strong><small>Cryingpig · stream my songs</small></span>
+      </a>
+      <a href="https://www.instagram.com/alexander.huang.kas/">
+        <span class="lg" style="background:linear-gradient(45deg,#feda75,#fa7e1e 25%,#d62976 55%,#4f5bd5)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="3.8" fill="none" stroke="#fff" stroke-width="2"/><circle cx="16.9" cy="7.1" r="1.2" fill="#fff"/></svg></span>
+        <span><strong>Instagram</strong><small>@alexander.huang.kas</small></span>
+      </a>
+      <a href="https://ppaimon.itch.io">
+        <span class="lg" style="background:#fa5c5c"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 7h11A4.5 4.5 0 0 1 22 11.5v1a4 4 0 0 1-7.2 2.4L14 14h-4l-.8.9A4 4 0 0 1 2 12.5v-1A4.5 4.5 0 0 1 6.5 7z" fill="#fff"/><path d="M7 9.6v4M5 11.6h4" stroke="#fa5c5c" stroke-width="1.8" stroke-linecap="round"/><circle cx="16.4" cy="10.6" r="1.15" fill="#fa5c5c"/><circle cx="18.2" cy="13" r="1.15" fill="#fa5c5c"/></svg></span>
+        <span><strong>itch.io</strong><small>PPaimon · browser games made with Godot</small></span>
+      </a>
+    </div>
+    <div class="foot">
+      <span>© 2026 Alexander Huang · Northeastern University</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<dialog id="pv" aria-labelledby="pv-t">
+  <div class="pv-head"><h3 id="pv-t">Preview</h3><button class="x" id="pv-x" type="button" aria-label="Close preview">×</button></div>
+  <div class="pv-frame" id="pv-f"></div>
+  <p class="pv-foot"><span id="pv-note"></span><a class="btn pri" id="pv-a" href="#">Open</a></p>
+</dialog>
+
+<script>
+{
+  const dlg = document.getElementById('pv');
+  const frame = document.getElementById('pv-f');
+  const head = document.getElementById('pv-t');
+  const link = document.getElementById('pv-a');
+  const note = document.getElementById('pv-note');
+
+  const showMsg = text => {
+    frame.textContent = '';
+    const m = document.createElement('div');
+    m.className = 'pv-msg';
+    m.textContent = text;
+    frame.append(m);
+  };
+
+  const open = el => {
+    const [kind, id] = el.dataset.pv.split(':');
+    const isYt = kind === 'yt';
+    head.textContent = el.dataset.t;
+    link.href = el.dataset.href;
+    link.textContent = isYt ? 'Watch on YouTube ↗' : 'Play on itch.io ↗';
+    note.textContent = isYt ? 'Preview from YouTube' : 'Running from itch.io. Click inside the game to play.';
+    frame.textContent = '';
+    if (isYt && location.protocol === 'file:') {
+      // YouTube refuses to play embeds on pages opened straight from disk
+      showMsg('YouTube previews play once the site is online. Until then, use the button below.');
+    } else {
+      const f = document.createElement('iframe');
+      f.src = isYt
+        ? 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0'
+        : 'https://itch.io/embed-upload/' + id + '?color=333333';
+      f.title = el.dataset.t;
+      f.allow = 'autoplay; fullscreen; encrypted-media; picture-in-picture';
+      f.allowFullscreen = true;
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      frame.append(f);
+    }
+    if (dlg.showModal) dlg.showModal(); else location.href = el.dataset.href;
+  };
+
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-pv]');
+    if (t) { e.preventDefault(); open(t); }
+  });
+  document.getElementById('pv-x').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('close', () => { frame.textContent = ''; });
+
+  // some hosts (like preview windows) block embedded players: say so instead of showing a blank box
+  document.addEventListener('securitypolicyviolation', e => {
+    if (dlg.open && /youtube|itch/.test(e.blockedURI || '')) showMsg('This preview can’t load here. Use the button below to open it.');
+  });
+}
+</script>
+</body>
+</html>
